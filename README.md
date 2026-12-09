@@ -14,6 +14,10 @@ A minimal [Kavita](https://www.kavitareader.com/) client for Android, **designed
 | Server | Kavita v0.9 series (tested on v0.9.1.4). Relies on the Auth Key authentication introduced in v0.9; v0.8 and earlier are not guaranteed to work |
 | Formats | Comics: cbz / zip (the original file is downloaded; tested); cbr / cb7 / rar / 7z / image folders are extracted by the server and downloaded page by page (untested). Novels: EPUB. Documents: PDF |
 
+## Product website
+
+The bilingual product website lives in [`website/`](website/). It is a standalone Astro static site, with English at `/` and Simplified Chinese at `/zh/`. To deploy on Vercel, import this repository and set **Root Directory** to `website`. See the [website deployment guide](website/README.md).
+
 ## Features
 
 **Bookshelf (offline)**: On launch the app only scans local storage and **makes no network requests**. Titles are sorted by last read and show how many items are downloaded and where you left off. Long-press to multi-select and delete in bulk; the app shows how much space was freed.

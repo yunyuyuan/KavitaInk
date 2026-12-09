@@ -1,0 +1,706 @@
+---
+import Icon from "./Icon.astro";
+import { messages, repository, version } from "../data/content";
+import type { Language } from "../data/content";
+import "../styles/global.css";
+import "@fontsource/space-grotesk/400.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/600.css";
+import "@fontsource/space-grotesk/700.css";
+import "@fontsource/dm-sans/400.css";
+import "@fontsource/dm-sans/500.css";
+import "@fontsource/dm-sans/600.css";
+
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+const c = messages[lang];
+const zh = lang === "zh";
+const t = (en: string, cn: string) => (zh ? cn : en);
+const art = "/images/manga-spread.webp";
+const downloadUrl = `${repository}/releases/download/v${version}/KavitaInk-${version}.apk`;
+const origin = import.meta.env.SITE;
+const canonical = origin ? new URL(zh ? "/zh/" : "/", origin).href : undefined;
+const readme = `${repository}/blob/main/README${zh ? ".zh-CN" : ""}.md`;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "KavitaInk",
+  applicationCategory: "BooksApplication",
+  operatingSystem: "Android 10+",
+  description: c.description,
+  softwareVersion: version,
+  downloadUrl,
+  license: `${repository}/blob/main/LICENSE`,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+---
+
+<!doctype html>
+<html lang={zh ? "zh-CN" : "en"} data-lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f2ec" />
+    <meta name="description" content={c.description} />
+    <meta
+      name="keywords"
+      content="KavitaInk, Kavita, E Ink, Android, offline reader, EPUB, comics"
+    />
+    <title>{c.title}</title>
+    <link rel="icon" type="image/png" href="/images/app-icon.png" />
+    <link rel="apple-touch-icon" href="/images/app-icon.png" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {
+      origin && (
+        <>
+          <>
+            <link
+              rel="alternate"
+              hreflang="en"
+              href={new URL("/", origin).href}
+            />
+            <link
+              rel="alternate"
+              hreflang="zh-CN"
+              href={new URL("/zh/", origin).href}
+            />
+            <link
+              rel="alternate"
+              hreflang="x-default"
+              href={new URL("/", origin).href}
+            />
+          </>
+        </>
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KavitaInk" />
+    <meta property="og:title" content={c.title} />
+    <meta property="og:description" content={c.description} />
+    <meta property="og:locale" content={zh ? "zh_CN" : "en_US"} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {
+      origin && (
+        <meta
+          property="og:image"
+          content={new URL("/images/manga-spread.webp", origin).href}
+        />
+      )
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={c.title} />
+    <meta name="twitter:description" content={c.description} />
+    {
+      origin && (
+        <meta
+          name="twitter:image"
+          content={new URL("/images/manga-spread.webp", origin).href}
+        />
+      )
+    }
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">{c.skip}</a>
+    <header class="site-header">
+      <div class="nav-wrap shell">
+        <a href={zh ? "/zh/" : "/"} class="brand" aria-label="KavitaInk home"
+          ><img src="/images/app-icon.png" width="30" height="30" alt="" /><span
+            >Kavita<span class="brand-ink">Ink</span></span
+          ><i></i></a
+        >
+        <nav aria-label={t("Main navigation", "主导航")} class="desktop-nav">
+          <a href="#features">{c.nav[0]}</a><a href="#reading">{c.nav[1]}</a><a
+            href="#start">{c.nav[2]}</a
+          >
+        </nav>
+        <div class="nav-actions">
+          <a
+            href={zh ? "/" : "/zh/"}
+            class="language-link"
+            aria-label={zh ? "Switch to English" : "切换到简体中文"}
+            ><Icon name="globe" size={16} /><span>{zh ? "EN" : "中文"}</span></a
+          >
+          <a
+            href={repository}
+            class="github-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"><Icon name="github" size={19} /></a
+          >
+          <a href={downloadUrl} class="button button-small nav-download"
+            >{c.download}<Icon name="down" size={15} /></a
+          >
+          <button
+            class="menu-toggle icon-button"
+            aria-label={c.menu}
+            aria-expanded="false"
+            aria-controls="mobile-nav"><Icon name="menu" /></button
+          >
+        </div>
+      </div>
+      <nav
+        id="mobile-nav"
+        class="mobile-nav"
+        aria-label={t("Mobile navigation", "移动导航")}
+        hidden
+      >
+        <a href="#features">{c.nav[0]}</a><a href="#reading">{c.nav[1]}</a><a
+          href="#start">{c.nav[2]}</a
+        ><a href={downloadUrl}>{c.download} ↗</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <a
+            href={`${repository}/releases/tag/v${version}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="release-tag"
+            ><span class="live-dot"></span><span>v{version}</span><span
+              class="release-line"></span><span>{c.heroEyebrow}</span><Icon
+              name="arrow"
+              size={12}
+            /></a
+          >
+          <h1 id="hero-title">
+            {c.heroFirst}<br /><em>{c.heroSecond}</em><span class="hero-period"
+              >*</span>
+          </h1>
+          <p class="hero-description">{c.heroBody}</p>
+          <div class="hero-buttons">
+            <a href={downloadUrl} class="button button-green"
+              >{c.download}<Icon name="down" size={20} /></a
+            ><a
+              href={repository}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-link"
+              >{c.viewSource}<Icon name="arrow" size={18} /></a>
+          </div>
+          <p class="hero-requirements">
+            <Icon name="check" size={14} />{c.heroNote}
+          </p>
+          <div class="hero-asterisk">
+            <span>*</span><p>
+              {
+                t(
+                  "Less time looking at an app.\nMore time getting lost in a book.",
+                  "少花时间折腾应用。\n多留时间，读进故事里。",
+                )
+              }
+            </p>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-grid" aria-hidden="true"></div>
+          <div class="edition-stamp" aria-hidden="true">
+            <span>BUILT FOR</span><b>E INK</b><span>STAY A WHILE ↘</span>
+          </div>
+          <div class="device-stage">
+            <div class="reader-device" data-reader>
+              <div class="device-camera"></div>
+              <div class="device-screen">
+                <div class="device-bar">
+                  <Icon name="book" size={12} /><span>{c.deviceTitle}</span
+                  ><span>100% ▰</span>
+                </div>
+                <div class="comic-view" data-reader-comic>
+                  <img
+                    src={art}
+                    alt={t(
+                      "Original black-and-white manga landscape of a traveler and a mountain temple",
+                      "原创黑白漫画：旅人站在山谷与寺院之间",
+                    )}
+                    width="1536"
+                    height="1024"
+                    fetchpriority="high"
+                  />
+                </div>
+                <div class="novel-view" data-reader-novel hidden>
+                  <span class="book-kicker">01 — A SLOWER DAY</span><h3>
+                    {c.novelTitle}
+                  </h3>{c.novelExcerpt.map((p) => <p>{p}</p>)}
+                </div>
+                <div class="device-bottom">
+                  <span>{c.deviceChapter}</span><span>12 / 128</span><span
+                    >09:41</span>
+                </div>
+              </div>
+              <div class="device-wordmark">
+                KAVITA<span>INK</span><span class="device-light"></span>
+              </div>
+            </div>
+          </div>
+          <div class="offline-card">
+            <span class="offline-icon"><Icon name="wifi" size={23} /></span><div
+            >
+              <b>{c.offline}</b><span>{c.offlineSub}</span>
+            </div><span class="offline-check"
+              ><Icon name="check" size={12} /></span>
+          </div>
+          <div
+            class="preview-controls"
+            role="group"
+            aria-label={t("Reading preview", "阅读示例")}
+          >
+            <button
+              class="preview-choice is-active"
+              data-preview="comic"
+              aria-pressed="true"
+              ><Icon name="split" size={14} />{c.comic}</button
+            ><button
+              class="preview-choice"
+              data-preview="novel"
+              aria-pressed="false"
+              ><Icon name="type" size={14} />{c.novel}</button>
+          </div>
+          <p class="preview-caption">{c.demoCaption}<span>↗</span></p>
+        </div>
+        <div class="hero-bottom">
+          <span>{c.scroll}</span><a
+            href="#features"
+            aria-label={t("Explore features", "查看核心功能")}
+            ><Icon name="right" size={18} /></a>
+        </div>
+      </section>
+
+      <section class="spec-strip" aria-label={t("At a glance", "产品一览")}>
+        <div class="shell spec-grid">
+          {
+            c.stats.map(([value, label], i) => (
+              <div class="spec">
+                <div>
+                  <>
+                    <strong>{value}</strong>
+                    <span>{label}</span>
+                  </>
+                </div>
+                {i === 0 && <Icon name="feather" size={28} />}
+                {i === 1 && <Icon name="wifi" size={28} />}
+                {i === 2 && <Icon name="globe" size={28} />}
+                {i === 3 && <Icon name="book" size={28} />}
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="essentials shell section-space" id="features">
+        <div class="section-intro reveal">
+          <div>
+            <p class="eyebrow">{c.essentialLabel}</p><h2 class="multiline">
+              {c.essentialTitle}
+            </h2>
+          </div><p>{c.essentialBody}</p>
+        </div>
+        <div class="feature-columns">
+          {
+            c.features.map((feature, i) => (
+              <article class="feature reveal" style={`--delay:${i * 90}ms`}>
+                <>
+                  <div class="feature-top">
+                    <>
+                      <div class="feature-icon">
+                        <Icon name={feature.icon} size={29} />
+                      </div>
+                      <span>0{i + 1}</span>
+                    </>
+                  </div>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.body}</p>
+                  <span class="micro-tag">
+                    <i />
+                    {feature.tag}
+                  </span>
+                </>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="split-section" id="reading">
+        <div class="shell split-layout">
+          <div class="split-copy reveal">
+            <p class="eyebrow light-label">{c.readingLabel}</p><h2
+              class="multiline"
+            >
+              {c.readingTitle}
+            </h2><p class="split-description">{c.readingBody}</p><div
+              class="split-switch"
+              role="group"
+              aria-label={t("Wide page mode", "跨页显示模式")}
+            >
+              <button
+                data-split-mode="whole"
+                class="is-active"
+                aria-pressed="true">{c.splitOff}</button
+              ><button data-split-mode="split" aria-pressed="false"
+                ><Icon name="split" size={16} />{c.splitOn}</button>
+            </div><p class="split-hint">↳ {c.splitHint}</p><p
+              class="split-note"
+            >
+              {c.splitNote}
+            </p>
+          </div>
+          <div class="split-demo reveal" data-split-demo>
+            <div class="demo-topline">
+              <span><span class="live-dot"></span>{c.sampleLabel}</span><span
+                >01 / 02</span>
+            </div>
+            <div class="spread-window" data-spread-window>
+              <img
+                src={art}
+                alt={t(
+                  "Try splitting the manga landscape into left and right halves",
+                  "点击切换，体验漫画跨页拆分",
+                )}
+                width="1536"
+                height="1024"
+                loading="lazy"
+              /><span class="spread-guide" aria-hidden="true"></span><span
+                class="spread-badge"
+                data-spread-badge
+                data-whole-label={c.fullPage}
+                data-half-label={c.splitPart}>{c.fullPage}</span>
+            </div>
+            <div class="demo-bottomline">
+              <span class="direction-note">← {c.direction}</span><div
+                class="half-controls"
+              >
+                <button
+                  class="icon-button"
+                  data-half="previous"
+                  disabled
+                  aria-label={c.splitPrevious}><span>←</span></button
+                ><span data-half-indicator>01 — 02</span><button
+                  class="icon-button"
+                  data-half="next"
+                  disabled
+                  aria-label={c.splitNext}><span>→</span></button>
+              </div>
+            </div>
+            <div
+              class="reader-tabs"
+              role="group"
+              aria-label={t("Reader menu preview", "阅读菜单示意")}
+            >
+              <button data-demo-tab="navigate">{c.navigate}</button><button
+                class="is-active"
+                data-demo-tab="page">{c.imageTab}</button
+              ><button data-demo-tab="screen">{c.screen}</button>
+            </div><div
+              class="demo-tab-content"
+              data-demo-tab-content
+              aria-live="polite"
+              data-navigate={t(
+                "Jump to page · Previous / next chapter",
+                "跳页 · 上一章 / 下一章",
+              )}
+              data-page={t(
+                "Split wide pages · Auto-trim · Two-page spread",
+                "拆分跨页 · 自动裁边 · 双页模式",
+              )}
+              data-screen={t(
+                "Orientation · Status bar · Full refresh",
+                "屏幕方向 · 状态栏 · 全刷屏幕",
+              )}
+            >
+              {
+                t(
+                  "Split wide pages · Auto-trim · Two-page spread",
+                  "拆分跨页 · 自动裁边 · 双页模式",
+                )
+              }
+            </div>
+          </div>
+        </div>
+        <div class="shell format-row">
+          <span>{t("A GOOD HOME FOR", "为这些格式准备好")}</span><div>
+            <b>CBZ</b><b>ZIP</b><b>EPUB</b><b>PDF</b>
+          </div><span
+            >{
+              t("THE FILES YOU ALREADY LOVE.", "你熟悉的格式，继续读就好。")
+            }</span>
+        </div>
+      </section>
+
+      <section class="details-section shell section-space">
+        <article class="detail-row files-row reveal">
+          <div class="detail-copy">
+            <p class="eyebrow">{c.filesLabel}</p><h2>{c.filesTitle}</h2><p>
+              {c.filesBody}
+            </p><a
+              href={readme + (zh ? "#下载目录" : "#download-folder")}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-link"
+              >{t("See how files are saved", "了解文件保存方式")}<Icon
+                name="arrow"
+                size={17}
+              /></a>
+          </div><div class="file-browser">
+            <div class="file-browser-header">
+              <span class="window-dots"><i></i><i></i><i></i></span><span
+                >{t("ON YOUR DEVICE", "保存在你的设备上")}</span
+              ><Icon name="folder" size={15} />
+            </div><div class="file-path">
+              <Icon name="folder" size={18} /><span>{c.filesPath}</span>
+            </div><div class="file-row">
+              <span class="file-format">CBZ</span><div>
+                <b>The long way home</b><span>Chapter 01.cbz</span>
+              </div><span class="file-status"
+                ><Icon name="check" size={15} /></span>
+            </div><div class="file-row">
+              <span class="file-format">EPUB</span><div>
+                <b>A quieter kind of journey</b><span>Volume 01.epub</span>
+              </div><span class="file-status"
+                ><Icon name="check" size={15} /></span>
+            </div><div class="file-row">
+              <span class="file-format">PDF</span><div>
+                <b>Notes from the mountains</b><span>Field notes.pdf</span>
+              </div><span class="file-status"
+                ><Icon name="check" size={15} /></span>
+            </div><p class="mockup-caption">
+              {t("Illustrative file layout", "文件目录示意")}
+            </p>
+          </div>
+        </article>
+        <article class="detail-row typography-row reveal">
+          <div class="type-specimen">
+            <span class="type-corner">Aa</span><div
+              class="type-page"
+              data-type-page
+            >
+              <span>CHAPTER ONE</span><h3>{c.novelTitle}</h3><p>
+                {c.novelExcerpt[0]}
+              </p><p>{c.novelExcerpt[1]}</p>
+            </div><div class="type-controls">
+              <span>{c.size}</span><button
+                data-font-size="smaller"
+                aria-label={t("Decrease text size", "缩小字号")}>A−</button
+              ><button
+                data-font-size="larger"
+                aria-label={t("Increase text size", "放大字号")}>A+</button
+              ><span class="type-control-line"></span><button
+                class="type-space"
+                data-line-spacing
+                aria-label={t("Toggle line spacing", "切换行距")}
+                aria-pressed="false">↕ <span>1.7</span></button>
+            </div>
+          </div><div class="detail-copy">
+            <p class="eyebrow">{c.textLabel}</p><h2>{c.textTitle}</h2><p>
+              {c.textBody}
+            </p><span class="mono-note">{c.textNote}</span>
+          </div>
+        </article>
+        <article class="detail-row downloads-row reveal">
+          <div class="detail-copy">
+            <p class="eyebrow">{c.downloadLabel}</p><h2 class="multiline">
+              {c.downloadTitle}
+            </h2><p>{c.downloadBody}</p><span class="download-tip"
+              ><Icon name="refresh" size={15} />{
+                t(
+                  "Resume supported. Starting over, optional.",
+                  "支持断点续传，不必每次从零开始。",
+                )
+              }</span>
+          </div><div
+            class="download-queue"
+            data-download-queue
+            data-active-label={c.queueActive}
+            data-paused-label={c.queuePaused}
+            data-pause-label={c.queuePause}
+            data-resume-label={c.queueResume}
+          >
+            <div class="queue-header">
+              <b>{c.queue}<span>03</span></b><button
+                class="queue-pause"
+                data-pause-all
+                ><Icon name="pause" size={13} /><span>{c.queuePause}</span
+                ></button>
+            </div><div class="queue-item">
+              <span class="mini-cover cover-comic"
+                ><Icon name="book" size={20} /></span
+              ><div class="queue-item-body">
+                <div><b>The long way home</b><span>68%</span></div><span
+                  class="queue-subtitle">Chapter 03 · 14.2 MB / 20.9 MB</span
+                ><div class="progress-track">
+                  <div style="width:68%"></div>
+                </div><span class="queue-status" data-queue-status
+                  >{c.queueActive}</span>
+              </div><button
+                class="queue-item-toggle"
+                data-item-toggle
+                aria-label={t(
+                  "Pause or resume The long way home",
+                  "暂停或继续下载归途漫漫",
+                )}
+                aria-pressed="false"><span class="pause-glyph">Ⅱ</span></button>
+            </div><div class="queue-item">
+              <span class="mini-cover cover-novel">Aa</span><div
+                class="queue-item-body"
+              >
+                <div><b>A quieter kind of journey</b><span>42%</span></div><span
+                  class="queue-subtitle">Volume 02 · 1.3 MB / 3.1 MB</span
+                ><div class="progress-track">
+                  <div style="width:42%"></div>
+                </div><span class="queue-status" data-queue-status
+                  >{c.queueActive}</span>
+              </div><button
+                class="queue-item-toggle"
+                data-item-toggle
+                aria-label={t(
+                  "Pause or resume A quieter kind of journey",
+                  "暂停或继续下载安静的旅程",
+                )}
+                aria-pressed="false"><span class="pause-glyph">Ⅱ</span></button>
+            </div><div class="queue-item queue-complete">
+              <span class="mini-cover cover-pdf"
+                ><Icon name="feather" size={20} /></span
+              ><div class="queue-item-body">
+                <div>
+                  <b>Notes from the mountains</b><Icon name="check" size={16} />
+                </div><span class="queue-subtitle"
+                  >Field notes.pdf · 4.6 MB</span
+                ><span class="queue-ready">{c.queueDone}</span>
+              </div>
+            </div><div class="queue-demo-note">
+              <span class="live-dot"></span>{c.queueDemo}
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="start-section" id="start">
+        <div class="shell">
+          <div class="section-intro reveal">
+            <div>
+              <p class="eyebrow">{c.stepsLabel}</p><h2 class="multiline">
+                {c.stepsTitle}
+              </h2>
+            </div><a
+              href={readme}
+              class="text-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              >{t("Read the setup guide", "阅读使用指南")}<Icon
+                name="arrow"
+                size={18}
+              /></a>
+          </div><div class="steps">
+            {
+              c.steps.map(([title, body], i) => (
+                <article class="step reveal" style={`--delay:${i * 100}ms`}>
+                  <>
+                    <div class="step-number">
+                      <span>0{i + 1}</span>
+                      {i < 2 && <Icon name="right" size={24} />}
+                    </div>
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                  </>
+                </article>
+              ))
+            }
+          </div><p class="requirements-note">
+            <Icon name="shield" size={16} />{
+              t(
+                "Your own Kavita v0.9 server · Android 10+ · Download permission on your account",
+                "需要你自己的 Kavita v0.9 服务器 · Android 10+ · 账号拥有下载权限",
+              )
+            }
+          </p>
+        </div>
+      </section>
+
+      <section class="faq-section shell section-space">
+        <div class="faq-intro reveal">
+          <p class="eyebrow">{c.faqLabel}</p><h2>{c.faqTitle}</h2><a
+            href={`${repository}/issues`}
+            class="text-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{t("Something else on your mind?", "还有其他问题？")}<Icon
+              name="arrow"
+              size={17}
+            /></a>
+        </div><div class="faq-list reveal">
+          {
+            c.faqs.map(([q, a], i) => (
+              <details class="faq" name="faq">
+                <>
+                  <summary>
+                    <>
+                      <span class="faq-number">0{i + 1}</span>
+                      <span>{q}</span>
+                      <Icon name="plus" size={18} />
+                    </>
+                  </summary>
+                  <div class="faq-answer">
+                    <p>{a}</p>
+                  </div>
+                </>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <div class="cta-texture" aria-hidden="true"></div><div
+          class="shell cta-content reveal"
+        >
+          <span class="cta-spark" aria-hidden="true">✳</span><p
+            class="eyebrow"
+          >
+            {c.finalLabel}
+          </p><h2>{c.finalFirst}<br /><em>{c.finalSecond}</em></h2><a
+            href={downloadUrl}
+            class="button button-green"
+            >{c.download}<Icon name="down" size={21} /></a
+          ><p class="cta-note">
+            {c.finalNote}<span>Android 10+ / v{version}</span>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer shell">
+      <div class="footer-top">
+        <a class="brand" href={zh ? "/zh/" : "/"}
+          ><img src="/images/app-icon.png" width="29" height="29" alt="" /><span
+            >Kavita<span class="brand-ink">Ink</span></span
+          ><i></i></a
+        ><p>{c.footnote}</p><a class="back-top" href="#main" aria-label={c.top}
+          >↑</a>
+      </div><div class="footer-bottom">
+        <span>© {new Date().getFullYear()} KavitaInk</span><nav
+          aria-label={t("Project links", "项目链接")}
+        >
+          <a href={repository} target="_blank" rel="noopener noreferrer"
+            >{c.source}<Icon name="arrow" size={12} /></a
+          ><a href={readme} target="_blank" rel="noopener noreferrer"
+            >{c.docs}</a
+          ><a
+            href={`${repository}/issues`}
+            target="_blank"
+            rel="noopener noreferrer">{c.issues}</a
+          ><a
+            href={`${repository}/blob/main/LICENSE`}
+            target="_blank"
+            rel="noopener noreferrer">{c.license}</a>
+        </nav><a href={zh ? "/" : "/zh/"} class="footer-language"
+          >{zh ? "English ↗" : "简体中文 ↗"}</a>
+      </div>
+    </footer>
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>
