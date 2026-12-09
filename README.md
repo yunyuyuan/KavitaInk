@@ -16,6 +16,8 @@ A minimal [Kavita](https://www.kavitareader.com/) client for Android, **designed
 
 ## Product website
 
+[English website](https://kavitaink.vercel.app/) | [简体中文](https://kavitaink.vercel.app/zh/)
+
 The bilingual product website lives in [`website/`](website/). It is a standalone Astro static site, with English at `/` and Simplified Chinese at `/zh/`. To deploy on Vercel, import this repository and set **Root Directory** to `website`. See the [website deployment guide](website/README.md).
 
 ## Features

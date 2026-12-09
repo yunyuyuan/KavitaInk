@@ -16,6 +16,8 @@
 
 ## 产品网站
 
+[English website](https://kavitaink.vercel.app/) | [中文官网](https://kavitaink.vercel.app/zh/)
+
 双语产品落地页位于 [`website/`](website/)，使用 Astro 静态构建。英文首页为 `/`，中文首页为 `/zh/`。在 Vercel 导入本仓库，**Root Directory** 选择 `website` 即可。详见[网站部署说明](website/README.md)。
 
 ## 功能

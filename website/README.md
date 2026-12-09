@@ -2,6 +2,8 @@
 
 The bilingual product website for [KavitaInk](https://github.com/yunyuyuan/KavitaInk), a lightweight Android Kavita reader designed for E Ink.
 
+[English website](https://kavitaink.vercel.app/) | [简体中文](https://kavitaink.vercel.app/zh/)
+
 English lives at `/`; Simplified Chinese lives at `/zh/`. Both are statically generated HTML pages. Interactive previews are illustrative, not screenshots of the Android app. No server, database, analytics service or external runtime API is required. Assets and fonts are included in the build.
 
 ## Local development
@@ -24,6 +26,8 @@ Import **yunyuyuan/KavitaInk** as an existing GitHub repository. Select `website
 - Install: `pnpm install --frozen-lockfile`
 - Build: `pnpm build`
 - Output: `dist`
+
+The production project is `kavitaink`, with `SITE_URL=https://kavitaink.vercel.app`. The production branch is `main` and the root directory is `website`.
 
 Set `SITE_URL` to the actual public origin, such as your assigned Vercel URL or custom domain, then redeploy. This enables canonical URLs, language alternates, the social image URL and sitemap entries. Do not include a path. No secrets are needed. Git pushes to the production branch can deploy automatically through Vercel's GitHub integration.
 
